@@ -2,6 +2,9 @@
 //!
 //! This modules is only available when using the `json` feature of the crate.
 
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
+use getrandom as _;
+
 use crate::prelude::*;
 
 /// Serialize value as string containing JSON
@@ -32,7 +35,7 @@ use crate::prelude::*;
 ///     value: usize,
 /// }
 ///
-/// let v: A = serde_json::from_str(r#"{"other_struct":"{\"value\":5}"}"#).unwrap();
+/// let v: A = sonic_rs::from_str(r#"{"other_struct":"{\"value\":5}"}"#).unwrap();
 /// assert_eq!(5, v.other_struct.value);
 ///
 /// let x = A {
@@ -40,7 +43,7 @@ use crate::prelude::*;
 /// };
 /// assert_eq!(
 ///     r#"{"other_struct":"{\"value\":10}"}"#,
-///     serde_json::to_string(&x).unwrap()
+///     sonic_rs::to_string(&x).unwrap()
 /// );
 /// # }
 /// ```
@@ -65,7 +68,7 @@ use crate::prelude::*;
 /// };
 /// assert_eq!(
 ///     r#"{"value":"[[\"[1,2]\",3],[\"[4,5]\",6]]"}"#,
-///     serde_json::to_string(&value).unwrap()
+///     sonic_rs::to_string(&value).unwrap()
 /// );
 /// # }
 /// ```
@@ -80,7 +83,7 @@ where
         S: Serializer,
     {
         serializer.serialize_str(
-            &serde_json::to_string(&SerializeAsWrap::<T, TAs>::new(source))
+            &sonic_rs::to_string(&SerializeAsWrap::<T, TAs>::new(source))
                 .map_err(SerError::custom)?,
         )
     }
@@ -110,7 +113,7 @@ where
             where
                 E: DeError,
             {
-                serde_json::from_str(value)
+                sonic_rs::from_str(value)
                     .map(DeserializeAsWrap::<S, SAs>::into_inner)
                     .map_err(DeError::custom)
             }
