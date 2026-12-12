@@ -2,9 +2,6 @@ name: Prek CI
 on:
   # Always test pull requests
   pull_request:
-  push:
-    branches:
-      - master
   workflow_dispatch:
 
 permissions:
