@@ -1,0 +1,21 @@
+name: Prek CI
+on:
+  # Always test pull requests
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: j178/prek-action@v3.1.2
+        with:
+          # rustfmt is checked separately, so skip it hereA
+          # The test runs on the default branch, thus no-commit-to-branch will trigger
+          extra-args: "--all-files --skip=rustfmt --skip=no-commit-to-branch"
