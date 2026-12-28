@@ -71,8 +71,6 @@ std = [
     "jiff_1?/tzdb-zoneinfo",
     "time_0_3?/serde-well-known",
     "time_0_3?/std",
-    "schemars_0_9?/std",
-    "schemars_1?/std",
 ]
 
 #! # Documentation
@@ -179,21 +177,21 @@ macros = ["dep:serde_with_macros"]
 ##
 ## This pulls in [`schemars` v0.8](::schemars_0_8) as a dependency. It will also implicitly enable
 ## the `std` feature as `schemars` is not `#[no_std]`.
-schemars_0_8 = ["dep:schemars_0_8", "std", "serde_with_macros?/schemars_0_8", "dep:serde_json"]
+schemars_0_8 = ["dep:schemars_0_8", "std", "serde_with_macros?/schemars_0_8", "serde_json/alloc"]
 ## This feature enables integration with `schemars` v0.9
 ## This makes `#[derive(JsonSchema)]` pick up the correct schema for the type
 ## used within `#[serde_as(as = ...)]`.
 ##
 ## This pulls in [`schemars` v0.9](::schemars_0_9) as a dependency. It will also implicitly enable
 ## the `alloc` feature.
-schemars_0_9 = ["dep:schemars_0_9", "alloc", "serde_with_macros?/schemars_0_9", "dep:serde_json"]
+schemars_0_9 = ["dep:schemars_0_9", "std", "schemars_0_9/std", "serde_with_macros?/schemars_0_9", "serde_json/alloc"]
 ## This feature enables integration with `schemars` v1
 ## This makes `#[derive(JsonSchema)]` pick up the correct schema for the type
 ## used within `#[serde_as(as = ...)]`.
 ##
 ## This pulls in [`schemars` v1](::schemars_1) as a dependency. It will also implicitly enable
 ## the `alloc` feature.
-schemars_1 = ["dep:schemars_1", "alloc", "serde_with_macros?/schemars_1", "dep:serde_json"]
+schemars_1 = ["dep:schemars_1", "std", "schemars_1/std", "serde_with_macros?/schemars_1", "serde_json/alloc"]
 ## The feature enables `SmallVec` as a supported container.
 ##
 ## This pulls in [`smallvec` v1](::smallvec_1) as a dependency.
