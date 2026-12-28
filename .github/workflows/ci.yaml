@@ -102,19 +102,19 @@ jobs:
       - name: "Test Build (No Default Features / ${{ matrix.os }} / ${{ matrix.rust }})"
         run: cargo test --no-default-features --no-run
       - name: "Test Run (No Default Features / ${{ matrix.os }} / ${{ matrix.rust }})"
-        run: cargo test --no-default-features --no-fail-fast
+        run: cargo test --no-default-features
       - name: "Test Build (alloc Feature / ${{ matrix.os }} / ${{ matrix.rust }})"
         run: cargo test --no-default-features --features=alloc --no-run
       - name: "Test Run (alloc Feature / ${{ matrix.os }} / ${{ matrix.rust }})"
-        run: cargo test --no-default-features --features=alloc --no-fail-fast
+        run: cargo test --no-default-features --features=alloc
       - name: "Test Build (Default Features / ${{ matrix.os }} / ${{ matrix.rust }})"
         run: cargo test --no-run
       - name: "Test Run (Default Features / ${{ matrix.os }} / ${{ matrix.rust }})"
-        run: cargo test --no-fail-fast
+        run: cargo test
       - name: "Test Build (All Features / ${{ matrix.os }} / ${{ matrix.rust }})"
         run: cargo test --all-features  --no-run
       - name: "Test Run (All Features / ${{ matrix.os }} / ${{ matrix.rust }})"
-        run: cargo test --all-features --no-default-features --no-fail-fast
+        run: cargo test --all-features --no-default-features
 
   coverage:
     name: Test Coverage
